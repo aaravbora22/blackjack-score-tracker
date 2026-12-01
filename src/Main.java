@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.io.IOException;
 
 public class Main {
 
@@ -76,11 +77,30 @@ public class Main {
                     break;
 
                 case "4":
-                    System.out.println("Save feature coming soon.");
+                    try {
+                        CsvStorage.save(session, "session.csv");
+                        System.out.println("Session saved successfully.");
+                    } catch (IOException e) {
+                        System.out.println("Failed to save session.");
+                    }
                     break;
 
                 case "5":
-                    System.out.println("Load feature coming soon.");
+                    try {
+                        session = CsvStorage.load("session.csv");
+
+                        handNumber = 1;
+
+                        for (Hand hand : session.getHands()) {
+                            if (hand.handNumber() >= handNumber) {
+                                handNumber = hand.handNumber() + 1;
+                            }
+                        }
+
+                        System.out.println("Session loaded successfully.");
+                    } catch (IOException e) {
+                        System.out.println("Failed to load session.");
+                    }
                     break;
 
                 case "6":
