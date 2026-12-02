@@ -20,7 +20,7 @@ public class Main {
             System.out.println("6. Quit");
 
             System.out.print("Enter your choice: ");
-            String choice = scanner.nextLine();
+            String choice = scanner.nextLine().trim();
 
             switch (choice) {
                 case "1":
@@ -45,15 +45,26 @@ public class Main {
                     System.out.println("Hand #" + handNumber);
 
                     for (Player player : session.getPlayers()) {
-                        System.out.print(
-                                player.getName() + " (win/loss/push/blackjack): ");
+                        boolean validResult = false;
 
-                        String result = scanner.nextLine();
+                        while (!validResult) {
+                            System.out.print(
+                                    player.getName() + " (win/loss/push/blackjack): ");
 
-                        session.recordHand(
-                                handNumber,
-                                player.getName(),
-                                result);
+                            String result = scanner.nextLine().trim().toLowerCase();
+
+                            try {
+                                session.recordHand(
+                                        handNumber,
+                                        player.getName(),
+                                        result);
+
+                                validResult = true;
+
+                            } catch (IllegalArgumentException e) {
+                                System.out.println(e.getMessage());
+                            }
+                        }
                     }
 
                     handNumber++;
@@ -113,7 +124,7 @@ public class Main {
                     break;
 
                 default:
-                    System.out.println("Invalid choice.");
+                    System.out.println("Invalid choice. Enter a number from 1 to 6.");
             }
         }
 
