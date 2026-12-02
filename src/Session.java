@@ -10,8 +10,23 @@ public class Session {
     }
 
     public void addPlayer(String name) {
-        players.add(new Player(name));
+    if (name == null || name.trim().isEmpty()) {
+        throw new IllegalArgumentException("Player name cannot be empty.");
     }
+
+    name = name.trim();
+
+    if (name.contains(",") || name.contains("\"") ||
+            name.contains("\n") || name.contains("\r")) {
+        throw new IllegalArgumentException("Player name contains invalid characters.");
+    }
+
+    if (findPlayer(name) != null) {
+        throw new IllegalArgumentException("Player already exists.");
+    }
+
+    players.add(new Player(name));
+}
 
     public Player findPlayer(String name) {
         for (Player player : players) {

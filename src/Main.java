@@ -27,9 +27,13 @@ public class Main {
                     System.out.print("Enter player name: ");
                     String name = scanner.nextLine();
 
-                    session.addPlayer(name);
+                    try {
+                        session.addPlayer(name);
+                        System.out.println("Player added successfully.");
+                    } catch (IllegalArgumentException e) {
+                        System.out.println(e.getMessage());
+                    }
 
-                    System.out.println("Player added successfully.");
                     break;
 
                 case "2":
