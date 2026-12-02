@@ -96,7 +96,7 @@ public class Main {
                         CsvStorage.save(session, "session.csv");
                         System.out.println("Session saved successfully.");
                     } catch (IOException e) {
-                        System.out.println("Failed to save session.");
+                        System.out.println("Failed to save session: " + e.getMessage());
                     }
                     break;
 
@@ -114,7 +114,7 @@ public class Main {
 
                         System.out.println("Session loaded successfully.");
                     } catch (IOException e) {
-                        System.out.println("Failed to load session.");
+                        System.out.println("Failed to load session: " + e.getMessage());
                     }
                     break;
 
