@@ -240,6 +240,10 @@ The final step was divided into smaller commits. Additional testing and document
 - Support for variable bet amounts.
 - Support for multiple saved sessions.
 
+## Youtube Video
+https://www.youtube.com/watch?v=aZv9S1xgwtI
+
+
 ## Status
 
 MVP implementation complete.
